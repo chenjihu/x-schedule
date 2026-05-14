@@ -1,0 +1,25 @@
+{
+  "name": "x-schedule-job",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "postinstall": "npm run build -w @scheduler/shared",
+    "dev:web": "npm run dev -w @scheduler/web",
+    "dev:server": "npm run dev -w @scheduler/server",
+    "dev:worker": "npm run dev:worker -w @scheduler/server",
+    "test": "npm run test -w @scheduler/server",
+    "migrate": "npm run migrate -w @scheduler/server",
+    "migrate:status": "npm run migrate:status -w @scheduler/server",
+    "migrate:rollback": "npm run migrate:rollback -w @scheduler/server",
+    "db:init": "npm run db:init -w @scheduler/server",
+    "build": "npm run build -w @scheduler/shared && npm run build -w @scheduler/server && npm run build -w @scheduler/web",
+    "typecheck": "npm run typecheck -w @scheduler/shared && npm run typecheck -w @scheduler/server && npm run typecheck -w @scheduler/web"
+  },
+  "dependencies": {
+    "cron-parser": "^5.5.0"
+  }
+}

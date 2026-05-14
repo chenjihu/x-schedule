@@ -1,0 +1,31 @@
+{
+  "name": "@scheduler/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "dev:worker": "tsx watch src/worker.ts",
+    "test": "npm run build && find dist -name '*.test.js' -exec node --test {} +",
+    "migrate": "tsx src/migrate.ts apply",
+    "migrate:status": "tsx src/migrate.ts status",
+    "migrate:rollback": "tsx src/migrate.ts rollback",
+    "db:init": "tsx src/migrate.ts init",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@scheduler/shared": "0.1.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/pg": "^8.11.10",
+    "node-mocks-http": "^1.17.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.3"
+  }
+}
